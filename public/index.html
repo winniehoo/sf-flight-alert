@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>顺丰空运起飞预警系统</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- 头部 -->
+    <header class="header">
+      <div class="header-left">
+        <h1>✈️ 顺丰空运起飞预警</h1>
+        <p class="subtitle">杭州萧山出发 · 自动发现所有顺丰货运航班</p>
+      </div>
+      <div class="header-right">
+        <span id="lastCheck" class="last-check">尚未检查</span>
+        <button id="btnCheck" class="btn btn-primary" onclick="manualCheck()">
+          🔄 立即检查
+        </button>
+      </div>
+    </header>
+
+    <!-- 整体状态 -->
+    <div id="overallStatus" class="overall-status status-unknown">
+      <div class="status-icon">⏳</div>
+      <div class="status-text">
+        <h2 id="overallLevel">等待检查...</h2>
+        <p id="overallSummary">系统启动后将自动执行首次检查</p>
+      </div>
+    </div>
+
+    <!-- 航班统计 -->
+    <div class="stats-bar">
+      <div class="stat-item stat-blue">
+        <span class="stat-num" id="flightCount">0</span>
+        <span class="stat-label">✈️ 航班</span>
+      </div>
+      <div class="stat-item stat-red">
+        <span class="stat-num" id="redCount">0</span>
+        <span class="stat-label">🔴 预警</span>
+      </div>
+      <div class="stat-item stat-yellow">
+        <span class="stat-num" id="yellowCount">0</span>
+        <span class="stat-label">🟡 关注</span>
+      </div>
+      <div class="stat-item stat-green">
+        <span class="stat-num" id="greenCount">0</span>
+        <span class="stat-label">🟢 正常</span>
+      </div>
+    </div>
+
+    <!-- 出发地天气 -->
+    <div id="departureWeather" class="section">
+      <h3>🛫 出发地天气 - 杭州萧山</h3>
+      <div id="depWeatherContent" class="weather-content">
+        <span class="loading">加载中...</span>
+      </div>
+    </div>
+
+    <!-- 航线列表 -->
+    <div class="section">
+      <h3>📋 航线状态明细（自动发现）</h3>
+      <div id="routeList" class="route-list">
+        <div class="loading">加载中...</div>
+      </div>
+    </div>
+
+    <!-- 历史预警 -->
+    <div class="section">
+      <h3>📜 历史预警记录</h3>
+      <div id="historyList" class="history-list">
+        <div class="loading">加载中...</div>
+      </div>
+    </div>
+
+    <!-- 底部 -->
+    <footer class="footer">
+      <p>数据来源：和风天气 + AviationStack | 定时检查：每天 13:00</p>
+      <p>预警仅供参考，实际航班状态以顺丰官方通知为准</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
